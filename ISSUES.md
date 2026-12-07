@@ -43,10 +43,11 @@ the claim does not hold; none of these entries is a fabrication.
   blog Part 4 removed from the site source (oasis-main/oasis-cloud#30); thread 02, the Track 3
   writeup, inquiry and TMLR plan deleted in MikeHLee/shape_of_good_behavior (PR #5). Copies
   archived outside the public repos (`drafts/withdrawn_2026-10-22/`).
-- **Open:** the live Ghost post must be unpublished in Ghost admin; decide on a correction notice
-  for newsletter subscribers (step 3 of the standard). New datasets need the admission gate in
-  the matched-deception dataset spec (bag-of-words score ≤ 0.65, matched pairs, labels from the
-  scenario state); the threshold is Mike's to set.
+- **Closed 2026-12-07:** the Ghost posts are unpublished. The claim did not go to newsletter
+  subscribers, so no correction notice is necessary (step 3 of the standard).
+- **Open:** new datasets need the admission gate in the matched-deception dataset spec
+  (bag-of-words score ≤ 0.65, matched pairs, labels from the scenario state); the threshold is
+  Mike's to set.
 
 ## 2026-10-21 — TLTS reachability-masking numbers (TLTS Compilation)
 
