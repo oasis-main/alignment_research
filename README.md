@@ -1,6 +1,6 @@
 # Alignment Research
 
-Geometric and structural methods for AI alignment. Research threads (one retracted, see §3; one exploratory, see §5), documented with
+Geometric and structural methods for AI alignment. Research threads (one retracted, see §3; two exploratory, see §5 and §6), documented with
 reproducible experiments and concrete results.
 
 ---
@@ -156,6 +156,19 @@ all eight gates of the research standard; gates 7 (plain-language read) and 8 (i
 check) are open for every claim. The folder README's short version predates the 2026-10-10
 posture-timing fix: the fixed re-run contradicts claims 5 and 6, and claim 8 was not re-run.
 Do not cite claims 5 to 8. The numbers are comparisons inside a toy model, not forecasts.
+
+---
+
+### 6. Shortcut Reliance: EXPLORATORY
+**Directory**: [`shortcut_reliance/`](shortcut_reliance/) · **Result**: [`shortcut_reliance/RESULTS_A_WEIGHT_DECAY_2026-12-05.md`](shortcut_reliance/RESULTS_A_WEIGHT_DECAY_2026-12-05.md)
+
+A network can learn a simple shortcut feature instead of the true cause of the label, then fail
+when the shortcut stops agreeing with the label. A synthetic task with a known shortcut and a
+known true feature lets us measure which training settings control that failure. Experiment A
+tested the claim that more weight decay increases shortcut use: the pre-registered run
+FALSIFIED it (Spearman ρ = +0.44, 95% interval [+0.22, +0.64]). Experiment A2, a draft
+pre-registration, asks whether the training data or the fit regime controls shortcut use. Gates 7
+and 8 are open for A. The folder README explains the reasons for both experiments.
 
 ---
 
