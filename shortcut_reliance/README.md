@@ -1,0 +1,118 @@
+# Shortcut reliance
+
+**Status: EXPLORATORY.** No claim in this folder passes all eight gates of
+[`RESEARCH_STANDARD.md`](../RESEARCH_STANDARD.md). Experiment A is complete and its claim is
+FALSIFIED. Experiment A2 is a draft pre-registration and has not run.
+
+## The question
+
+A neural network can give the right answer for the wrong reason. Suppose the training data has a
+simple feature (a *shortcut*) that agrees with the label most of the time, and a harder feature
+that is the true cause of the label. The network can learn the shortcut instead of the true
+feature. It then scores well on data like the training data and fails when the shortcut stops
+agreeing with the label (a *distribution shift*).
+
+The experiments in this folder ask which settings control how much a network uses the shortcut:
+
+- **Experiment A:** does more weight decay make a network use the shortcut more?
+- **Experiment A2:** is shortcut use set mainly by the training data (how often the shortcut
+  agrees with the label) or by the fit regime (the weight decay)?
+
+## Why we run these experiments
+
+1. **Shortcut use is an alignment problem in small form.** A model that passes its training and
+   evaluation checks for a reason that does not hold after deployment looks correct until the
+   conditions change. A controlled synthetic task lets us measure that failure directly, because
+   we know which input is the shortcut and which is the true feature.
+2. **The claim in Experiment A was untested.** On 2026-11-27, Claude stated from intuition in a
+   chat that more weight decay pushes a network toward the simple shortcut. Weight decay is a
+   standard training setting, so the claim would matter in practice if true. The research
+   standard does not let an untested claim stand as fact, so we pre-registered it and tested it.
+3. **The literature does not agree on the direction.** Strong L2 regularization with group DRO
+   raises worst-group accuracy (Sagawa et al. 2019/2020). In ridge regression, spurious reliance
+   rises with regularization over part of the range (Bombari & Mondelli 2025). A direct
+   measurement in a small network is cheap and gives an answer for one setting.
+4. **Experiment A2 follows Mike's question on the A result:** are shortcuts a property of the
+   problem domain, or do they come from over- or underfitting? A2 varies the data and the fit
+   regime in one sweep, so that the two explanations give different results.
+5. **The experiments are small.** Each run takes seconds on a laptop CPU, with no paid compute.
+   That makes this folder a full end-to-end test of the eight-gate standard before the larger
+   ontology and reasoning-faithfulness experiments in
+   [`PLAN_SHORTCUT_ONTOLOGY_FAITHFULNESS_2026-11-28.md`](../PLAN_SHORTCUT_ONTOLOGY_FAITHFULNESS_2026-11-28.md).
+
+## The task
+
+Synthetic data, generated new for each seed. 20 inputs, a binary label y, 20,000 training
+examples and 5,000 examples in each test set.
+
+| Input | Role | How it is made |
+|---|---|---|
+| x1 | Shortcut | The sign of x1 agrees with y with probability p in training. \|x1\| ~ U[0.1, 1.0], so one straight cut separates the classes when x1 agrees. |
+| x2 | True feature | Five slabs (centres −1, −0.5, 0, 0.5, 1; half-width 0.2), as in Shah et al. 2020. x2 decides y exactly, but the rule has several pieces. |
+| x3–x20 | Noise | 18 dimensions of N(0, 1). |
+
+The main metric is accuracy on a **shifted** test set, where x1 is independent of y. A network
+that uses only x2 scores near 1.0 there. A network that uses only x1 scores near 0.5.
+
+The model is an MLP with two hidden layers of 256 units, trained with AdamW (learning rate 1e-3,
+batch 256, 10,000 steps). Weight decay applies to every parameter.
+
+## Experiment A: weight decay and shortcut reliance (AR-011)
+
+- **Claim:** raising weight decay increases reliance on the shortcut.
+- **Design:** p = 0.95; weight decay 0, 1e-4, 1e-3, 1e-2, 1e-1, 1; ten seeds per value.
+- **Result: FALSIFIED.** Shifted accuracy rose from 0.947 (decay 0) to 0.969 (decay 0.1), then
+  fell to 0.954 (decay 1). Spearman ρ between decay rank and shifted accuracy was +0.438, with a
+  seed-bootstrap 95% interval of [+0.217, +0.639]. The pass mark was ρ ≤ −0.6.
+- **What the result shows:** the network learned the true feature x2 at every decay value.
+  Because the shortcut was wrong on 5% of training examples, a network that fits the training
+  set must learn x2. Experiment A therefore measured residual use of the shortcut next to a
+  learned true feature, not exclusive use of the shortcut.
+- **Open gates:** gate 3 (the negative control failed by 0.16 points), gate 7 (Mike's
+  plain-language read) and gate 8 (independent check).
+
+Full numbers: [`RESULTS_A_WEIGHT_DECAY_2026-12-05.md`](RESULTS_A_WEIGHT_DECAY_2026-12-05.md).
+Failure log: the 2026-12-05 entry in [`ISSUES.md`](../ISSUES.md).
+
+## Experiment A2: data or fit regime (AR-016, draft)
+
+- **Question:** does the agreement rate p or the weight decay control shortcut use?
+- **Design (proposal):** p ∈ {0.90, 0.95, 0.99, 1.0} × eight decay values × ten new seeds
+  (100–109). At p = 1.0 the data cannot tell x1 from x2, so any preference comes from the network
+  (the setting of Shah et al. 2020). A conflict test set (x1 always wrong) is a second metric.
+- **Changes from A:** effects are stated in accuracy points with a size floor and a permutation
+  noise floor, not as a rank test. The admission rule compares training accuracy with the
+  accuracy of the shortcut alone, so that it does not exclude a network because it uses the
+  shortcut. A memorization check flags cells where the network fits the conflict examples by
+  memory instead of by x2 (Sagawa et al. 2020, arXiv 2005.04345).
+- **Possible outcomes:** DATA, DATA + TIE-BREAKER, FIT MATTERS, NO SIMPLICITY BIAS HERE, or NOT
+  SCORABLE. The decision table in the draft defines each outcome.
+- **Status:** the pass marks and design choices wait for Mike's review. The run code
+  (`a2_data_vs_fit.py`) is not written. The draft becomes a pre-registration only when it is
+  committed under a `PREREG_A2_<date>.md` name before the scored run.
+
+Draft: [`PREREG_DRAFT_A2_DATA_VS_FIT_2026-12-08.md`](PREREG_DRAFT_A2_DATA_VS_FIT_2026-12-08.md).
+
+## Files
+
+| File | Content |
+|---|---|
+| [`PREREG_A_WEIGHT_DECAY_2026-12-05.md`](PREREG_A_WEIGHT_DECAY_2026-12-05.md) | Locked pre-registration for A (commit `320dd33`, pushed before the scored run) |
+| [`a_weight_decay.py`](a_weight_decay.py) | Code for A: `--pilot` (training accuracy only) and `--scored` (sweep, controls, baseline) |
+| [`requirements_A.lock`](requirements_A.lock) | Environment pin for A |
+| [`results/A_weight_decay_scored_2026-12-05.json`](results/A_weight_decay_scored_2026-12-05.json) | Raw output of the scored run (180 MLP runs, 10 baseline runs) |
+| [`RESULTS_A_WEIGHT_DECAY_2026-12-05.md`](RESULTS_A_WEIGHT_DECAY_2026-12-05.md) | A result, claim card and gate notes |
+| [`PREREG_DRAFT_A2_DATA_VS_FIT_2026-12-08.md`](PREREG_DRAFT_A2_DATA_VS_FIT_2026-12-08.md) | A2 draft, not yet a pre-registration |
+
+## Reproduce Experiment A
+
+Run from the repository root, in a virtual environment (Python 3.12):
+
+```bash
+python -m venv .venv
+.venv/bin/pip install -r shortcut_reliance/requirements_A.lock
+.venv/bin/python shortcut_reliance/a_weight_decay.py --scored --out /tmp/A_rerun.json
+```
+
+The scored run takes about two minutes on a 12-core laptop CPU. The clean-copy reproduction of
+commit `320dd33` matched the committed JSON exactly over all 180 runs.

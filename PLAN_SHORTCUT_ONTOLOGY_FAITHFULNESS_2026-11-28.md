@@ -7,7 +7,7 @@ Nov 28, 2026 · Mike
 >
 > | Experiment | Draft | Queue item |
 > |---|---|---|
-> | A, weight decay and shortcut reliance | [`shortcut_reliance/PREREG_DRAFT_A_WEIGHT_DECAY_2026-11-29.md`](shortcut_reliance/PREREG_DRAFT_A_WEIGHT_DECAY_2026-11-29.md) | AR-011 |
+> | A, weight decay and shortcut reliance | [`shortcut_reliance/PREREG_A_WEIGHT_DECAY_2026-12-05.md`](shortcut_reliance/PREREG_A_WEIGHT_DECAY_2026-12-05.md) (locked, gate 1) | AR-011 |
 > | O3, ontology present and used | [`ontological_embeddings/PREREG_DRAFT_O3_ONTOLOGY_USE_2026-11-29.md`](ontological_embeddings/PREREG_DRAFT_O3_ONTOLOGY_USE_2026-11-29.md) | AR-012 |
 > | F, reasoning faithfulness | [`reasoning_faithfulness/PREREG_DRAFT_F_FAITHFULNESS_2026-11-29.md`](reasoning_faithfulness/PREREG_DRAFT_F_FAITHFULNESS_2026-11-29.md) | AR-013 |
 > | O1, cellular sheaf detects contradictions | [`ontological_embeddings/PREREG_DRAFT_O1_SHEAF_CONTRADICTION_2026-11-29.md`](ontological_embeddings/PREREG_DRAFT_O1_SHEAF_CONTRADICTION_2026-11-29.md) | AR-014 |
