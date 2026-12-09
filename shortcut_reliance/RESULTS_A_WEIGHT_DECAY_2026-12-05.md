@@ -84,7 +84,7 @@ Result: FALSIFIED (rho = +0.438, CI [+0.217, +0.639], drop = -0.71 points).
 7 Plain-language read ....... [ ] not done
 8 Independent check ......... [ ] Kolmogorov, not done
 What would falsify it: the bootstrap CI includes 0 or rho > 0 (this happened).
-Where it is published (every location): nowhere. PR oasis-main/alignment_research#10 (branch only).
+Where it is published (every location): nowhere. PR oasis-main/alignment_research#12 (repo only).
 ```
 
 ## Gate 3: negative control failed its rule
