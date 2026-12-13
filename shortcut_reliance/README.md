@@ -74,10 +74,10 @@ batch 256, 10,000 steps). Weight decay applies to every parameter.
 Full numbers: [`RESULTS_A_WEIGHT_DECAY_2026-12-05.md`](RESULTS_A_WEIGHT_DECAY_2026-12-05.md).
 Failure log: the 2026-12-05 entry in [`ISSUES.md`](../ISSUES.md).
 
-## Experiment A2: data or fit regime (AR-016, draft)
+## Experiment A2: data or fit regime (AR-016, pre-registered)
 
 - **Question:** does the agreement rate p or the weight decay control shortcut use?
-- **Design (proposal):** p ∈ {0.90, 0.95, 0.99, 1.0} × eight decay values × ten new seeds
+- **Design:** p ∈ {0.90, 0.95, 0.99, 1.0} × eight decay values × ten new seeds
   (100–109). At p = 1.0 the data cannot tell x1 from x2, so any preference comes from the network
   (the setting of Shah et al. 2020). A conflict test set (x1 always wrong) is a second metric.
 - **Changes from A:** effects are stated in accuracy points with a size floor and a permutation
@@ -86,12 +86,12 @@ Failure log: the 2026-12-05 entry in [`ISSUES.md`](../ISSUES.md).
   shortcut. A memorization check flags cells where the network fits the conflict examples by
   memory instead of by x2 (Sagawa et al. 2020, arXiv 2005.04345).
 - **Possible outcomes:** DATA, DATA + TIE-BREAKER, FIT MATTERS, NO SIMPLICITY BIAS HERE, or NOT
-  SCORABLE. The decision table in the draft defines each outcome.
-- **Status:** the pass marks and design choices wait for Mike's review. The run code
-  (`a2_data_vs_fit.py`) is not written. The draft becomes a pre-registration only when it is
-  committed under a `PREREG_A2_<date>.md` name before the scored run.
+  SCORABLE. The decision table in the pre-registration defines each outcome.
+- **Status:** pre-registered 2026-12-13 (gate 1). Mike set the pass marks and design choices on
+  2026-12-11. The pre-registration and the run code (`a2_data_vs_fit.py`) were committed
+  together before the scored run.
 
-Draft: [`PREREG_DRAFT_A2_DATA_VS_FIT_2026-12-08.md`](PREREG_DRAFT_A2_DATA_VS_FIT_2026-12-08.md).
+Pre-registration: [`PREREG_A2_DATA_VS_FIT_2026-12-13.md`](PREREG_A2_DATA_VS_FIT_2026-12-13.md).
 
 ## Files
 
@@ -102,7 +102,8 @@ Draft: [`PREREG_DRAFT_A2_DATA_VS_FIT_2026-12-08.md`](PREREG_DRAFT_A2_DATA_VS_FIT
 | [`requirements_A.lock`](requirements_A.lock) | Environment pin for A |
 | [`results/A_weight_decay_scored_2026-12-05.json`](results/A_weight_decay_scored_2026-12-05.json) | Raw output of the scored run (180 MLP runs, 10 baseline runs) |
 | [`RESULTS_A_WEIGHT_DECAY_2026-12-05.md`](RESULTS_A_WEIGHT_DECAY_2026-12-05.md) | A result, claim card and gate notes |
-| [`PREREG_DRAFT_A2_DATA_VS_FIT_2026-12-08.md`](PREREG_DRAFT_A2_DATA_VS_FIT_2026-12-08.md) | A2 draft, not yet a pre-registration |
+| [`PREREG_A2_DATA_VS_FIT_2026-12-13.md`](PREREG_A2_DATA_VS_FIT_2026-12-13.md) | Locked pre-registration for A2 |
+| [`a2_data_vs_fit.py`](a2_data_vs_fit.py) | Code for A2: `--pilot` (training accuracy only) and `--scored` (sweep, controls, baseline) |
 
 ## Reproduce Experiment A
 

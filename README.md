@@ -166,8 +166,8 @@ A network can learn a simple shortcut feature instead of the true cause of the l
 when the shortcut stops agreeing with the label. A synthetic task with a known shortcut and a
 known true feature lets us measure which training settings control that failure. Experiment A
 tested the claim that more weight decay increases shortcut use: the pre-registered run
-FALSIFIED it (Spearman ρ = +0.44, 95% interval [+0.22, +0.64]). Experiment A2, a draft
-pre-registration, asks whether the training data or the fit regime controls shortcut use. Gates 7
+FALSIFIED it (Spearman ρ = +0.44, 95% interval [+0.22, +0.64]). Experiment A2, pre-registered
+2026-12-13, asks whether the training data or the fit regime controls shortcut use. Gates 7
 and 8 are open for A. The folder README explains the reasons for both experiments.
 
 ---
