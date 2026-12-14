@@ -160,7 +160,7 @@ Do not cite claims 5 to 8. The numbers are comparisons inside a toy model, not f
 ---
 
 ### 6. Shortcut Reliance: EXPLORATORY
-**Directory**: [`shortcut_reliance/`](shortcut_reliance/) · **Results**: [`shortcut_reliance/RESULTS_A_WEIGHT_DECAY_2026-12-05.md`](shortcut_reliance/RESULTS_A_WEIGHT_DECAY_2026-12-05.md), [`shortcut_reliance/RESULTS_A2_DATA_VS_FIT_2026-12-13.md`](shortcut_reliance/RESULTS_A2_DATA_VS_FIT_2026-12-13.md)
+**Directory**: [`shortcut_reliance/`](shortcut_reliance/) · **Results**: [`shortcut_reliance/RESULTS_A_WEIGHT_DECAY_2026-12-05.md`](shortcut_reliance/RESULTS_A_WEIGHT_DECAY_2026-12-05.md), [`shortcut_reliance/RESULTS_A2_DATA_VS_FIT_2026-12-13.md`](shortcut_reliance/RESULTS_A2_DATA_VS_FIT_2026-12-13.md), [`shortcut_reliance/RESULTS_A3_MEMORIZATION_2026-12-14.md`](shortcut_reliance/RESULTS_A3_MEMORIZATION_2026-12-14.md)
 
 A network can learn a simple shortcut feature instead of the true cause of the label, then fail
 when the shortcut stops agreeing with the label. A synthetic task with a known shortcut and a
@@ -170,8 +170,10 @@ FALSIFIED it (Spearman ρ = +0.44, 95% interval [+0.22, +0.64]). Experiment A2 a
 the training data or the fit regime controls shortcut use. The pre-registered decision is DATA:
 shortcut use rose by 49 points as the shortcut's agreement in training went from 90% to 100%,
 and weight decay moved it by less than 3 points at every level. Gates 7 and 8 are open for A;
-gates 6 to 8 are open for A2. Experiment A3 (pre-registered 2026-12-14) tests directly whether
-the network memorizes the rare examples where the shortcut is wrong. The folder README explains
+gates 6 to 8 are open for A2. Experiment A3 tested directly why the network fails at 99%
+agreement: it memorizes the rare examples where the shortcut is wrong, through input columns
+that carry no information. Without those columns, or with 1,000 instead of 200 such examples,
+the network learns the true feature. The folder README explains
 the reasons for each experiment.
 
 ---

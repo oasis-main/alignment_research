@@ -3,7 +3,8 @@
 **Status: EXPLORATORY.** No claim in this folder passes all eight gates of
 [`RESEARCH_STANDARD.md`](../RESEARCH_STANDARD.md). Experiment A is complete and its claim is
 FALSIFIED. Experiment A2 is complete: the decision is DATA (GRADED), with gates 6 to 8 open.
-Experiment A3 is pre-registered and not yet run.
+Experiment A3 is complete: the decision is MEMORIZATION THROUGH NOISE (COUNT), with gates 7
+and 8 open.
 
 ## The question
 
@@ -124,10 +125,22 @@ Full numbers: [`RESULTS_A2_DATA_VS_FIT_2026-12-13.md`](RESULTS_A2_DATA_VS_FIT_20
   UNRESOLVED.
 - **Prior art:** Bayat et al. 2025 (ICLR, arXiv 2412.07684) report memorization of the minority
   through example-specific noise. A3 tests that account in A2's setting.
-- **Status:** pre-registered 2026-12-14 (gate 1). Author Claude Code; independent checker
-  Kolmogorov. Not yet run.
+- **Status:** pre-registered 2026-12-14 (gate 1, commit `50bb250`) before the scored run.
+  Author Claude Code; independent checker Kolmogorov.
+- **Result: MEMORIZATION THROUGH NOISE, COUNT.** At p = 0.99 the network fits all its training
+  exceptions but keeps only 3–4% of them after the noise columns are shuffled across rows, and
+  gets 96–97% of new exceptions wrong. At p = 0.95 the same shuffle leaves 91–95% in place.
+  Without noise columns, shifted accuracy at p = 0.99 rises from 0.51 to 1.00 (+48.6 points).
+  With 1,000 instead of 200 exceptions at the same 1% share, it rises to 0.96–0.98 (+46.3 and
+  +44.7 points).
+- **What the result shows:** the shortcut failure in A2 needs both few counter-examples and
+  spare input dimensions to memorize them through. Remove either and the network learns x2.
+  The result file opens with a plain-language account of the experiment.
+- **Gates:** 1 to 6 pass. Open: gate 7 (Mike's read) and gate 8 (Kolmogorov).
 
 Pre-registration: [`PREREG_A3_MEMORIZATION_2026-12-14.md`](PREREG_A3_MEMORIZATION_2026-12-14.md).
+Full numbers and the plain-language account:
+[`RESULTS_A3_MEMORIZATION_2026-12-14.md`](RESULTS_A3_MEMORIZATION_2026-12-14.md).
 
 ## Files
 
@@ -144,6 +157,8 @@ Pre-registration: [`PREREG_A3_MEMORIZATION_2026-12-14.md`](PREREG_A3_MEMORIZATIO
 | [`RESULTS_A2_DATA_VS_FIT_2026-12-13.md`](RESULTS_A2_DATA_VS_FIT_2026-12-13.md) | A2 result, claim card, memorization audit and gate notes |
 | [`PREREG_A3_MEMORIZATION_2026-12-14.md`](PREREG_A3_MEMORIZATION_2026-12-14.md) | Locked pre-registration for A3 |
 | [`a3_memorization.py`](a3_memorization.py) | Code for A3: `--pilot` (training accuracy only) and `--scored` (sweep, controls, baseline) |
+| [`results/A3_memorization_scored.json`](results/A3_memorization_scored.json) | Raw output of the A3 scored run (280 MLP runs, 120 baseline runs) |
+| [`RESULTS_A3_MEMORIZATION_2026-12-14.md`](RESULTS_A3_MEMORIZATION_2026-12-14.md) | A3 result, plain-language account, claim card and gate notes |
 
 ## Reproduce Experiment A
 
@@ -168,3 +183,14 @@ Run from the repository root, in the same virtual environment:
 
 The scored run takes about six minutes on a 12-core laptop CPU. The clean-copy reproduction of
 commit `52d4218` matched the committed JSON exactly over all 560 runs.
+
+## Reproduce Experiment A3
+
+Run from the repository root, in the same virtual environment:
+
+```bash
+.venv/bin/python shortcut_reliance/a3_memorization.py --scored --out /tmp/A3_rerun.json
+```
+
+The scored run takes about ten minutes on a 12-core laptop CPU.The clean-copy reproduction of
+commit `50bb250` matched the committed JSON exactly over all 280 runs.
