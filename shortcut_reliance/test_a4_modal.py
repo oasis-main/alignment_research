@@ -138,5 +138,109 @@ class SafetyTests(unittest.TestCase):
         with self.assertRaises(TypeError): m.plain({"x": object()})
         with self.assertRaises(ValueError): m.plain({"x": float("nan")})
 
+def scored_row(spec):
+    r = row(spec)
+    r.update({k: .6 for k in m.ACCURACY_KEYS})
+    r["n_conf_train"] = 0 if spec["agree"] == 1. else 200
+    if r["n_conf_train"] == 0:
+        r["conf_train_acc"] = r["conf_train_acc_shape_swap"] = None
+    return r
+
+
+def all_baselines():
+    return [{"agree": p, "seed": s, **{k: .5 for k in m.BASE_KEYS}}
+            for p in (.90, .95, .99, 1.) for s in range(300, 310)]
+
+
+class ScoredTests(unittest.TestCase):
+    def test_full_grid(self):
+        ss = specs(False)
+        m.validate_scored_rows(ss, [scored_row(s) for s in reversed(ss)])
+    def test_missing_control(self):
+        ss = specs(False)
+        with self.assertRaises(ValueError):
+            m.validate_scored_rows(ss, [scored_row(s) for s in ss[:-1]])
+    def test_duplicate_control(self):
+        ss = specs(False)
+        with self.assertRaises(ValueError):
+            m.validate_scored_rows(ss, [scored_row(s) for s in ss] + [scored_row(ss[-1])])
+    def test_pilot_rejected(self):
+        ss = specs()[:1]
+        with self.assertRaises(ValueError): m.validate_scored_rows(ss, [scored_row(ss[0])])
+    def test_scored_nan(self):
+        ss = specs(False)[:1]; r = scored_row(ss[0]); r["shifted_acc"] = float("nan")
+        with self.assertRaises(ValueError): m.validate_scored_rows(ss, [r])
+    def test_null_conflict_only_without_conflicts(self):
+        ss = specs(False)[:1]; r = scored_row(ss[0]); r["conf_train_acc"] = None
+        with self.assertRaises(ValueError): m.validate_scored_rows(ss, [r])
+    def test_baselines(self): m.validate_baselines(all_baselines())
+    def test_baseline_missing(self):
+        with self.assertRaises(ValueError): m.validate_baselines(all_baselines()[:-1])
+    def test_baseline_duplicate(self):
+        rows = all_baselines()
+        with self.assertRaises(ValueError): m.validate_baselines(rows + [rows[0]])
+    def test_baseline_nan(self):
+        rows = all_baselines(); rows[0][m.BASE_KEYS[0]] = float("nan")
+        with self.assertRaises(ValueError): m.validate_baselines(rows)
+    def test_measured_budget(self):
+        self.assertAlmostEqual(m.scored_budget(), 7.0232)
+        self.assertAlmostEqual(m.scored_budget([30.] * 560), 5.36)
+        with self.assertRaises(ValueError): m.scored_budget([120.])
+        with self.assertRaises(ValueError): m.scored_budget([float("nan")])
+    def test_hashes(self):
+        m.validate_hashes({"a": "abc"}, {"a": "abc"})
+        with self.assertRaises(ValueError): m.validate_hashes({"a": "abc"}, {"a": "def"})
+        with self.assertRaises(ValueError): m.validate_hashes({}, {"a": "abc"})
+    def test_source_pins(self):
+        import hashlib
+        self.assertEqual(hashlib.sha256((HERE / "a4_colored_mnist.py").read_bytes()).hexdigest(), m.SCIENCE_SHA256)
+        self.assertEqual(hashlib.sha256((HERE / m.PREREG_NAME).read_bytes()).hexdigest(), m.PREREG_SHA256)
+    def test_all_functions_bounded(self):
+        for name, opts in m.app.options.items():
+            self.assertLessEqual(opts["timeout"], 7200)
+            self.assertEqual(opts["retries"], 0)
+            self.assertNotIn("secrets", opts)
+            self.assertNotIn("volumes", opts)
+        self.assertEqual(m.app.options["baseline_run"]["max_containers"], 4)
+    def test_score_uses_author_summary(self):
+        source = ast.parse((HERE / "a4_modal.py").read_text())
+        f = next(n for n in source.body if isinstance(n, ast.FunctionDef) and n.name == "score_remote")
+        calls = [n.func.attr for n in ast.walk(f) if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)]
+        self.assertIn("summarise", calls)
+    def test_allowed_run_files(self):
+        self.assertEqual(len(m.ALLOWED_RUN_PATHS), 3)
+        self.assertNotIn("shortcut_reliance/a4_colored_mnist.py", m.ALLOWED_RUN_PATHS)
+    def test_orchestration_baselines_before_gpu_and_score(self):
+        ss = specs(False)
+        events = []
+        class Remote:
+            def __init__(self, name): self.name = name
+            def remote(self, *args):
+                events.append(self.name)
+                if self.name == "manifest":
+                    return {"specs": ss, "script_sha256": m.SCIENCE_SHA256}
+                return {"summary": {"decision": "TEST_ONLY"}}
+            def map(self, values, **kwargs):
+                events.append(self.name)
+                if self.name == "baseline": return iter(all_baselines())
+                return iter({"row": scored_row(s), "function_wall_s": 30.,
+                             "script_sha256": m.SCIENCE_SHA256, "gpu": "Tesla T4"} for s in values)
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            with patch.object(m, "HERE", Path(td)), patch.object(m, "verify_checkout", return_value={}), \
+                 patch.object(m, "manifest", Remote("manifest")), patch.object(m, "baseline_run", Remote("baseline")), \
+                 patch.object(m, "gpu_run", Remote("gpu")), patch.object(m, "score_remote", Remote("score")), \
+                 patch.object(m, "image", types.SimpleNamespace(object_id="mock-image")), patch("builtins.print"):
+                m.execute_scored("a" * 40, "scored")
+                import json
+                result = json.loads((Path(td) / "results/A4_colored_mnist_scored.json").read_text())
+                self.assertEqual(len(result["runs"]), 560)
+                self.assertEqual(len(result["baseline_runs"]), 40)
+                self.assertEqual(events[:2], ["manifest", "baseline"])
+                self.assertEqual(events[-1], "score")
+                self.assertEqual(events.count("gpu"), 56)
+                with self.assertRaises(ValueError): m.execute_scored("a" * 40, "scored")
+
+
 if __name__ == "__main__":
     unittest.main()
