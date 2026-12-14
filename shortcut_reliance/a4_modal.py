@@ -100,6 +100,17 @@ def fetch_and_prepare():
     a4.prepare(DATA)
 
 
+def plain(obj):
+    """Return only JSON-native types so the local client (no torch/numpy) can unpickle results.
+    Version strings such as torch.__version__ are str subclasses (TorchVersion) and would
+    otherwise pickle as torch objects. NaN/inf are rejected."""
+    def default(o):
+        if hasattr(o, "item"):
+            return o.item()
+        raise TypeError(f"Non-plain type in remote result: {type(o).__name__}")
+    return json.loads(json.dumps(obj, default=default, allow_nan=False))
+
+
 image = None
 if modal.is_local():
     image = (
@@ -123,15 +134,15 @@ def manifest() -> dict:
     env = a4.env_record(DATA)
     expected = {"torch": "2.15.0", "numpy": "2.5.5", "scipy": "1.18.1", "sklearn": "1.9.1"}
     for key, version in expected.items():
-        if env[key].split("+")[0] != version:
+        if str(env[key]).split("+")[0] != version:
             raise ValueError(f"Wrong {key}: {env[key]}")
     specs = [asdict(s) for s in a4.build_specs(True, f"{DATA}/{a4.CACHE_NAME}", "cuda")]
     if len(specs) != N_PILOT or {s["seed"] for s in specs} != {3000, 3001}:
         raise ValueError("Unexpected pilot grid")
-    return {"env": env, "specs": specs,
+    return plain({"env": env, "specs": specs,
             "resolved_packages": sorted(f"{d.metadata['Name']}=={d.version}" for d in importlib.metadata.distributions()),
             "script_sha256": hashlib.sha256(Path(SOURCE).read_bytes()).hexdigest(),
-            "cache_sha256": hashlib.sha256(Path(f"{DATA}/{a4.CACHE_NAME}").read_bytes()).hexdigest()}
+            "cache_sha256": hashlib.sha256(Path(f"{DATA}/{a4.CACHE_NAME}").read_bytes()).hexdigest()})
 
 
 @app.function(image=image, gpu=GPU, cpu=(1, 1), memory=(4096, 4096),
@@ -150,10 +161,10 @@ def gpu_run(spec: dict) -> dict:
         raise RuntimeError(f"Unexpected GPU: {gpu_name}")
     row = a4.run_one(a4.RunSpec(**spec))
     torch.cuda.synchronize()
-    return {"row": row, "function_wall_s": time.monotonic() - start,
+    return plain({"row": row, "function_wall_s": time.monotonic() - start,
             "gpu": gpu_name, "cuda": torch.version.cuda,
-            "cudnn": torch.backends.cudnn.version(), "torch": torch.__version__,
-            "script_sha256": hashlib.sha256(Path(SOURCE).read_bytes()).hexdigest()}
+            "cudnn": torch.backends.cudnn.version(), "torch": str(torch.__version__),
+            "script_sha256": hashlib.sha256(Path(SOURCE).read_bytes()).hexdigest()})
 
 
 @app.local_entrypoint()

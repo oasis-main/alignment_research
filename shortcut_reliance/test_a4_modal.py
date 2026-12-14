@@ -131,5 +131,12 @@ class SafetyTests(unittest.TestCase):
         self.assertTrue(pilot_returns and metric_lines)
         self.assertLess(min(pilot_returns), min(metric_lines))
 
+    def test_plain_strips_str_subclasses_and_rejects_objects(self):
+        class TorchVersion(str): pass
+        out = m.plain({"torch": TorchVersion("2.15.0+cu128"), "n": [1, 2.5, None]})
+        self.assertIs(type(out["torch"]), str)
+        with self.assertRaises(TypeError): m.plain({"x": object()})
+        with self.assertRaises(ValueError): m.plain({"x": float("nan")})
+
 if __name__ == "__main__":
     unittest.main()
