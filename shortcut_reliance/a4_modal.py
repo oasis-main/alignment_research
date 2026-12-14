@@ -106,7 +106,8 @@ if modal.is_local():
         modal.Image.from_registry("nvidia/cuda:12.8.1-runtime-ubuntu24.04", add_python="3.12")
         .pip_install_from_requirements(str(HERE / "requirements_A.lock"))
         .env({"CUBLAS_WORKSPACE_CONFIG": ":4096:8", "OMP_NUM_THREADS": "1",
-              "MKL_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1"})
+              "MKL_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1",
+              "A4_DEVICE_NOTE": "T4 CUDA, one run per GPU container"})
         .add_local_file(str(HERE / "a4_colored_mnist.py"), SOURCE, copy=True)
         .run_function(fetch_and_prepare, timeout=600)
     )
@@ -129,7 +130,8 @@ def manifest() -> dict:
         raise ValueError("Unexpected pilot grid")
     return {"env": env, "specs": specs,
             "resolved_packages": sorted(f"{d.metadata['Name']}=={d.version}" for d in importlib.metadata.distributions()),
-            "script_sha256": hashlib.sha256(Path(SOURCE).read_bytes()).hexdigest()}
+            "script_sha256": hashlib.sha256(Path(SOURCE).read_bytes()).hexdigest(),
+            "cache_sha256": hashlib.sha256(Path(f"{DATA}/{a4.CACHE_NAME}").read_bytes()).hexdigest()}
 
 
 @app.function(image=image, gpu=GPU, cpu=(1, 1), memory=(4096, 4096),

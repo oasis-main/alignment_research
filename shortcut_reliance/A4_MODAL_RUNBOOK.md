@@ -104,3 +104,31 @@ budget arithmetic and clean pinned checkout rejection. These use a Modal mock an
 AST-extract only the author's run-grid definitions. They do **not** verify Modal
 serialization, image construction, dependency availability, CUDA or real training.
 Author script SHA-256: `74a927d99a9537db190ce2cab81c389a0b9878f4353a90be2095ee30e8cc6471`.
+
+## Pilot decision policy and second review
+
+Before any pilot observation: this pilot checks package/CUDA execution, runtime,
+cost, finite training metrics, complete grid coverage and training admission
+feasibility only. It cannot authorize a scored run. No automatic changes to N,
+architecture, steps, learning rate, decays, seeds or pass marks are permitted.
+Any failed runtime/budget/integrity check stops execution. Low training accuracy
+is reported per cell; it does not cause retuning or seed selection. All 64 rows,
+including failures/poor fits, must be retained. Any proposed design amendment
+requires Mike's decision and a new explicit draft before the scored lock.
+
+Second read-only review found no additional pilot-blocking science defect. The
+wrapper already addresses warm-container cuBLAS config, single-GPU mapping,
+checkpointing and grid validation. T4 has no TF32 support; no science-script
+change is needed for the T4-only pilot. Do not add p=0.5 pilot specs silently.
+Added an explicit CUDA device note and prepared-cache hash to avoid misleading
+CPU metadata. The NPZ hash is provenance of that artifact, not necessarily a
+cross-build canonical content hash (ZIP timestamps can differ).
+
+Before scored launch: enforce the downloaded SHA-256 pins; distinguish the
+primary decision-based replicates_A2 flag from completed research gates; treat
+negative-control failure as an audit rather than retuning the threshold. Keep
+GPU tolerance exactly as Mike locks it; do not assume determinism guarantees
+cross-driver bit identity. Paired-data resampling concerns are real, but the
+direction/size of bias is not established merely by static code inspection.
+Overlapping dataset subsets make intervals conditional on the fixed MNIST pool;
+this alone does not establish that independently seeded draws are dependent.
