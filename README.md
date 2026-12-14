@@ -170,7 +170,9 @@ FALSIFIED it (Spearman ρ = +0.44, 95% interval [+0.22, +0.64]). Experiment A2 a
 the training data or the fit regime controls shortcut use. The pre-registered decision is DATA:
 shortcut use rose by 49 points as the shortcut's agreement in training went from 90% to 100%,
 and weight decay moved it by less than 3 points at every level. Gates 7 and 8 are open for A;
-gates 6 to 8 are open for A2. The folder README explains the reasons for both experiments.
+gates 6 to 8 are open for A2. Experiment A3 (pre-registered 2026-12-14) tests directly whether
+the network memorizes the rare examples where the shortcut is wrong. The folder README explains
+the reasons for each experiment.
 
 ---
 

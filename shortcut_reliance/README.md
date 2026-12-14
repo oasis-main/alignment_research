@@ -3,6 +3,7 @@
 **Status: EXPLORATORY.** No claim in this folder passes all eight gates of
 [`RESEARCH_STANDARD.md`](../RESEARCH_STANDARD.md). Experiment A is complete and its claim is
 FALSIFIED. Experiment A2 is complete: the decision is DATA (GRADED), with gates 6 to 8 open.
+Experiment A3 is pre-registered and not yet run.
 
 ## The question
 
@@ -105,6 +106,29 @@ Failure log: the 2026-12-05 entry in [`ISSUES.md`](../ISSUES.md).
 Pre-registration: [`PREREG_A2_DATA_VS_FIT_2026-12-13.md`](PREREG_A2_DATA_VS_FIT_2026-12-13.md).
 Full numbers: [`RESULTS_A2_DATA_VS_FIT_2026-12-13.md`](RESULTS_A2_DATA_VS_FIT_2026-12-13.md).
 
+## Experiment A3: does the network memorize the conflict examples? (AR-020)
+
+- **Question:** the A2 audit concluded from indirect evidence that at p = 0.99 the network
+  memorizes the 200 conflict examples and uses x1 everywhere else. A3 tests that reading
+  directly.
+- **Why:** the mechanism decides what the A2 result means in practice. If the network memorizes
+  a small number of counter-examples, more counter-examples beyond some count fix the problem,
+  and more input dimensions make it worse.
+- **Design:** p ∈ {0.95, 0.99} × noise columns K ∈ {18, 4, 0} × training size N ∈ {20,000;
+  100,000} × decay ∈ {0, 0.1} × seeds 200–209. New measurements: training accuracy on the
+  conflict examples, before and after the noise columns (or x2) are shuffled across rows. The
+  large N gives 1,000 conflict examples at p = 0.99, which tests whether the count or the
+  fraction of exceptions decides.
+- **Possible outcomes:** MEMORIZATION THROUGH NOISE, MEMORIZATION NOT ONLY THROUGH NOISE,
+  EXCEPTIONS NOT FITTED, NOT MEMORIZATION, or NOT SCORABLE, plus the label COUNT, FRACTION or
+  UNRESOLVED.
+- **Prior art:** Bayat et al. 2025 (ICLR, arXiv 2412.07684) report memorization of the minority
+  through example-specific noise. A3 tests that account in A2's setting.
+- **Status:** pre-registered 2026-12-14 (gate 1). Author Claude Code; independent checker
+  Kolmogorov. Not yet run.
+
+Pre-registration: [`PREREG_A3_MEMORIZATION_2026-12-14.md`](PREREG_A3_MEMORIZATION_2026-12-14.md).
+
 ## Files
 
 | File | Content |
@@ -118,6 +142,8 @@ Full numbers: [`RESULTS_A2_DATA_VS_FIT_2026-12-13.md`](RESULTS_A2_DATA_VS_FIT_20
 | [`a2_data_vs_fit.py`](a2_data_vs_fit.py) | Code for A2: `--pilot` (training accuracy only) and `--scored` (sweep, controls, baseline) |
 | [`results/A2_data_vs_fit_scored.json`](results/A2_data_vs_fit_scored.json) | Raw output of the A2 scored run (560 MLP runs, 40 baseline runs) |
 | [`RESULTS_A2_DATA_VS_FIT_2026-12-13.md`](RESULTS_A2_DATA_VS_FIT_2026-12-13.md) | A2 result, claim card, memorization audit and gate notes |
+| [`PREREG_A3_MEMORIZATION_2026-12-14.md`](PREREG_A3_MEMORIZATION_2026-12-14.md) | Locked pre-registration for A3 |
+| [`a3_memorization.py`](a3_memorization.py) | Code for A3: `--pilot` (training accuracy only) and `--scored` (sweep, controls, baseline) |
 
 ## Reproduce Experiment A
 
