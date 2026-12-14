@@ -2,7 +2,7 @@
 
 **Status: EXPLORATORY.** No claim in this folder passes all eight gates of
 [`RESEARCH_STANDARD.md`](../RESEARCH_STANDARD.md). Experiment A is complete and its claim is
-FALSIFIED. Experiment A2 is a draft pre-registration and has not run.
+FALSIFIED. Experiment A2 is complete: the decision is DATA (GRADED), with gates 6 to 8 open.
 
 ## The question
 
@@ -74,7 +74,7 @@ batch 256, 10,000 steps). Weight decay applies to every parameter.
 Full numbers: [`RESULTS_A_WEIGHT_DECAY_2026-12-05.md`](RESULTS_A_WEIGHT_DECAY_2026-12-05.md).
 Failure log: the 2026-12-05 entry in [`ISSUES.md`](../ISSUES.md).
 
-## Experiment A2: data or fit regime (AR-016, pre-registered)
+## Experiment A2: data or fit regime (AR-016)
 
 - **Question:** does the agreement rate p or the weight decay control shortcut use?
 - **Design:** p ∈ {0.90, 0.95, 0.99, 1.0} × eight decay values × ten new seeds
@@ -89,9 +89,21 @@ Failure log: the 2026-12-05 entry in [`ISSUES.md`](../ISSUES.md).
   SCORABLE. The decision table in the pre-registration defines each outcome.
 - **Status:** pre-registered 2026-12-13 (gate 1). Mike set the pass marks and design choices on
   2026-12-11. The pre-registration and the run code (`a2_data_vs_fit.py`) were committed
-  together before the scored run.
+  together (commit `52d4218`) before the scored run.
+- **Result: DATA, GRADED.** Shifted accuracy fell by 49.4 points from p = 0.90 to p = 1.0 (95%
+  interval [49.3, 49.5]). The level means were 0.993 (p = 0.90), 0.963 (0.95), 0.516 (0.99) and
+  0.499 (1.0). No weight-decay range reached the 3-point size floor at any level. The largest
+  was 2.69 points at p = 0.95.
+- **What the result shows:** the fall is one step between p = 0.95 and p = 0.99. At p ≤ 0.95 the
+  network learns x2. At p = 0.99 it fits the 200 conflict examples by memorization and uses x1
+  everywhere else. At p = 1.0 its output equals sign(x1). The memorization reading comes from
+  the gate 6 audit (weight norms and scramble metrics), not from a direct test.
+- **Gates:** 1 to 5 pass. Both controls pass. The clean-copy re-run was bit-identical over all
+  560 runs. Open: gate 6 (Mike accepts the memorization audit), gate 7 (Mike's plain-language
+  read) and gate 8 (independent check by Kolmogorov).
 
 Pre-registration: [`PREREG_A2_DATA_VS_FIT_2026-12-13.md`](PREREG_A2_DATA_VS_FIT_2026-12-13.md).
+Full numbers: [`RESULTS_A2_DATA_VS_FIT_2026-12-13.md`](RESULTS_A2_DATA_VS_FIT_2026-12-13.md).
 
 ## Files
 
@@ -104,6 +116,8 @@ Pre-registration: [`PREREG_A2_DATA_VS_FIT_2026-12-13.md`](PREREG_A2_DATA_VS_FIT_
 | [`RESULTS_A_WEIGHT_DECAY_2026-12-05.md`](RESULTS_A_WEIGHT_DECAY_2026-12-05.md) | A result, claim card and gate notes |
 | [`PREREG_A2_DATA_VS_FIT_2026-12-13.md`](PREREG_A2_DATA_VS_FIT_2026-12-13.md) | Locked pre-registration for A2 |
 | [`a2_data_vs_fit.py`](a2_data_vs_fit.py) | Code for A2: `--pilot` (training accuracy only) and `--scored` (sweep, controls, baseline) |
+| [`results/A2_data_vs_fit_scored.json`](results/A2_data_vs_fit_scored.json) | Raw output of the A2 scored run (560 MLP runs, 40 baseline runs) |
+| [`RESULTS_A2_DATA_VS_FIT_2026-12-13.md`](RESULTS_A2_DATA_VS_FIT_2026-12-13.md) | A2 result, claim card, memorization audit and gate notes |
 
 ## Reproduce Experiment A
 
@@ -117,3 +131,14 @@ python -m venv .venv
 
 The scored run takes about two minutes on a 12-core laptop CPU. The clean-copy reproduction of
 commit `320dd33` matched the committed JSON exactly over all 180 runs.
+
+## Reproduce Experiment A2
+
+Run from the repository root, in the same virtual environment:
+
+```bash
+.venv/bin/python shortcut_reliance/a2_data_vs_fit.py --scored --out /tmp/A2_rerun.json
+```
+
+The scored run takes about six minutes on a 12-core laptop CPU. The clean-copy reproduction of
+commit `52d4218` matched the committed JSON exactly over all 560 runs.

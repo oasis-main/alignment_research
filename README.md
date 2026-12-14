@@ -160,15 +160,17 @@ Do not cite claims 5 to 8. The numbers are comparisons inside a toy model, not f
 ---
 
 ### 6. Shortcut Reliance: EXPLORATORY
-**Directory**: [`shortcut_reliance/`](shortcut_reliance/) · **Result**: [`shortcut_reliance/RESULTS_A_WEIGHT_DECAY_2026-12-05.md`](shortcut_reliance/RESULTS_A_WEIGHT_DECAY_2026-12-05.md)
+**Directory**: [`shortcut_reliance/`](shortcut_reliance/) · **Results**: [`shortcut_reliance/RESULTS_A_WEIGHT_DECAY_2026-12-05.md`](shortcut_reliance/RESULTS_A_WEIGHT_DECAY_2026-12-05.md), [`shortcut_reliance/RESULTS_A2_DATA_VS_FIT_2026-12-13.md`](shortcut_reliance/RESULTS_A2_DATA_VS_FIT_2026-12-13.md)
 
 A network can learn a simple shortcut feature instead of the true cause of the label, then fail
 when the shortcut stops agreeing with the label. A synthetic task with a known shortcut and a
 known true feature lets us measure which training settings control that failure. Experiment A
 tested the claim that more weight decay increases shortcut use: the pre-registered run
-FALSIFIED it (Spearman ρ = +0.44, 95% interval [+0.22, +0.64]). Experiment A2, pre-registered
-2026-12-13, asks whether the training data or the fit regime controls shortcut use. Gates 7
-and 8 are open for A. The folder README explains the reasons for both experiments.
+FALSIFIED it (Spearman ρ = +0.44, 95% interval [+0.22, +0.64]). Experiment A2 asked whether
+the training data or the fit regime controls shortcut use. The pre-registered decision is DATA:
+shortcut use rose by 49 points as the shortcut's agreement in training went from 90% to 100%,
+and weight decay moved it by less than 3 points at every level. Gates 7 and 8 are open for A;
+gates 6 to 8 are open for A2. The folder README explains the reasons for both experiments.
 
 ---
 
