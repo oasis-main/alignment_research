@@ -4,7 +4,8 @@
 [`RESEARCH_STANDARD.md`](../RESEARCH_STANDARD.md). Experiment A is complete and its claim is
 FALSIFIED. Experiment A2 is complete: the decision is DATA (GRADED), with gates 6 to 8 open.
 Experiment A3 is complete: the decision is MEMORIZATION THROUGH NOISE (COUNT), with gates 7
-and 8 open.
+and 8 open. Experiment A4 (the A2 question on Colored MNIST) is pre-registered; its scored run
+has not started.
 
 ## The question
 
@@ -142,6 +143,30 @@ Pre-registration: [`PREREG_A3_MEMORIZATION_2026-12-14.md`](PREREG_A3_MEMORIZATIO
 Full numbers and the plain-language account:
 [`RESULTS_A3_MEMORIZATION_2026-12-14.md`](RESULTS_A3_MEMORIZATION_2026-12-14.md).
 
+## Experiment A4: does the A2 result hold on Colored MNIST? (AR-021)
+
+- **Question:** does A2's decision (DATA: the training data, not the fit regime, controls
+  shortcut use) hold on images?
+- **Why:** A2's task is synthetic. Its true feature is a band pattern and its spare inputs are
+  random columns. Real images have a true feature (the digit shape) that a network must work to
+  learn. The A2 pre-registration requires a second dataset before any public claim, and A4 is
+  that dataset. A3 also predicts that the network can memorize counter-examples through the
+  details of each person's handwriting; A4 measures this.
+- **Design:** each image is a handwritten digit; the label is "0-4" or "5-9". The digit is red
+  or green, and the colour agrees with the label in 90%, 95%, 99% or 100% of training images.
+  The shape always decides the label. A small CNN is trained at 8 weight-decay values with 10
+  seeds, then tested where the colour is a coin flip. The pass marks and the decision table are
+  A2's, unchanged.
+- **Possible outcomes:** A2's outcomes (FIT MATTERS, DATA + TIE-BREAKER, DATA, NO SIMPLICITY BIAS
+  HERE, NOT SCORABLE). A2's claim replicates only if the A4 decision is DATA.
+- **Compute:** Modal T4 GPUs. Kolmogorov wrote the Modal wrapper (`a4_modal.py`); Yes Man
+  operates the Modal account under ledger entry INFRA-0013. The 64-run pilot took 23 to 30 s per
+  run and met the admission rule in every cell.
+- **Status:** pre-registered 2026-12-14 (gate 1) before the scored run. Author Claude Code;
+  runner and independent checker Kolmogorov.
+
+Pre-registration: [`PREREG_A4_COLORED_MNIST_2026-12-14.md`](PREREG_A4_COLORED_MNIST_2026-12-14.md).
+
 ## Files
 
 | File | Content |
@@ -159,6 +184,11 @@ Full numbers and the plain-language account:
 | [`a3_memorization.py`](a3_memorization.py) | Code for A3: `--pilot` (training accuracy only) and `--scored` (sweep, controls, baseline) |
 | [`results/A3_memorization_scored.json`](results/A3_memorization_scored.json) | Raw output of the A3 scored run (280 MLP runs, 120 baseline runs) |
 | [`RESULTS_A3_MEMORIZATION_2026-12-14.md`](RESULTS_A3_MEMORIZATION_2026-12-14.md) | A3 result, plain-language account, claim card and gate notes |
+| [`PREREG_A4_COLORED_MNIST_2026-12-14.md`](PREREG_A4_COLORED_MNIST_2026-12-14.md) | Locked pre-registration for A4, with the pilot record |
+| [`a4_colored_mnist.py`](a4_colored_mnist.py) | Science code and scorer for A4: `--prepare` (MNIST hash check and cache), `--pilot`, `--scored` |
+| [`a4_modal.py`](a4_modal.py) | Modal wrapper for A4 by Kolmogorov (pilot only at the lock) |
+| [`test_a4_modal.py`](test_a4_modal.py) | Unit tests for the Modal wrapper (no Modal or GPU needed) |
+| [`A4_MODAL_RUNBOOK.md`](A4_MODAL_RUNBOOK.md) | Kolmogorov's runbook and review notes for the A4 Modal runs |
 
 ## Reproduce Experiment A
 
@@ -192,5 +222,5 @@ Run from the repository root, in the same virtual environment:
 .venv/bin/python shortcut_reliance/a3_memorization.py --scored --out /tmp/A3_rerun.json
 ```
 
-The scored run takes about ten minutes on a 12-core laptop CPU.The clean-copy reproduction of
+The scored run takes about ten minutes on a 12-core laptop CPU. The clean-copy reproduction of
 commit `50bb250` matched the committed JSON exactly over all 280 runs.

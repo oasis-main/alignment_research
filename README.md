@@ -173,8 +173,9 @@ and weight decay moved it by less than 3 points at every level. Gates 7 and 8 ar
 gates 6 to 8 are open for A2. Experiment A3 tested directly why the network fails at 99%
 agreement: it memorizes the rare examples where the shortcut is wrong, through input columns
 that carry no information. Without those columns, or with 1,000 instead of 200 such examples,
-the network learns the true feature. The folder README explains
-the reasons for each experiment.
+the network learns the true feature. Experiment A4, pre-registered 2026-12-14, asks the A2
+question on Colored MNIST images, the second dataset that A2 requires before any public claim.
+The folder README explains the reasons for each experiment.
 
 ---
 

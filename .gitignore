@@ -19,3 +19,6 @@ venv/
 
 # Internal swarm coordination — not for public release
 .swarm/
+
+# Downloaded datasets (pinned by hash in the pre-registration)
+shortcut_reliance/data/

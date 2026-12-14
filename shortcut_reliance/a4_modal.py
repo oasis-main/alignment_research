@@ -75,7 +75,7 @@ def verify_checkout(expected_sha: str) -> dict:
     if git("status", "--porcelain", "--untracked-files=normal"):
         raise ValueError("Use a clean checkout; refuse modified or untracked inputs")
     names = ["a4_colored_mnist.py", "a4_modal.py", "requirements_A.lock",
-             "PREREG_DRAFT_A4_COLORED_MNIST_2026-12-14.md"]
+             "PREREG_A4_COLORED_MNIST_2026-12-14.md"]
     hashes = {}
     for name in names:
         git("ls-files", "--error-unmatch", f"shortcut_reliance/{name}")
