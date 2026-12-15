@@ -104,7 +104,8 @@ class SafetyTests(unittest.TestCase):
     def test_hard_resource_settings(self):
         opts = m.app.options["gpu_run"]
         self.assertEqual(opts["gpu"], "T4")
-        self.assertEqual(opts["max_containers"], 10)
+        self.assertEqual(opts["max_containers"], 5)
+        self.assertEqual(m.MAX_GPUS, 5)
         self.assertEqual(opts["retries"], 0)
         self.assertEqual(opts["timeout"], 600)
         self.assertEqual(opts["cpu"], (1, 1))
@@ -238,7 +239,7 @@ class ScoredTests(unittest.TestCase):
                 self.assertEqual(len(result["baseline_runs"]), 40)
                 self.assertEqual(events[:2], ["manifest", "baseline"])
                 self.assertEqual(events[-1], "score")
-                self.assertEqual(events.count("gpu"), 56)
+                self.assertEqual(events.count("gpu"), 560 // m.MAX_GPUS)
                 with self.assertRaises(ValueError): m.execute_scored("a" * 40, "scored")
 
 

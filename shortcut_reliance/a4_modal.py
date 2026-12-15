@@ -24,7 +24,7 @@ HERE = Path(__file__).resolve().parent
 DATA = "/a4-data"
 SOURCE = "/root/a4_colored_mnist.py"
 GPU = "T4"
-MAX_GPUS = 10
+MAX_GPUS = 5
 GPU_TIMEOUT_S = 600
 N_PILOT = 64
 # Conservative planning rates, NOT a bill or a platform-enforced spending cap.
@@ -425,7 +425,7 @@ def execute_scored(expected_sha, mode):
     baseline_wall = time.monotonic() - start
     print("All 40 baselines complete; starting locked CNN grid", flush=True)
     completed, costs = [], []
-    # At most one batch of ten can be in flight. No full-grid queue runs past a budget stop.
+    # At most one batch of MAX_GPUS (5) can be in flight. No full-grid queue runs past a budget stop.
     for offset in range(0, len(specs), MAX_GPUS):
         projection = scored_budget([r["function_wall_s"] for r in completed])
         costs.append({"completed": len(completed), "projected_usd": projection})
