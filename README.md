@@ -160,7 +160,7 @@ Do not cite claims 5 to 8. The numbers are comparisons inside a toy model, not f
 ---
 
 ### 6. Shortcut Reliance: EXPLORATORY
-**Directory**: [`shortcut_reliance/`](shortcut_reliance/) · **Results**: [`shortcut_reliance/RESULTS_A_WEIGHT_DECAY_2026-12-05.md`](shortcut_reliance/RESULTS_A_WEIGHT_DECAY_2026-12-05.md), [`shortcut_reliance/RESULTS_A2_DATA_VS_FIT_2026-12-13.md`](shortcut_reliance/RESULTS_A2_DATA_VS_FIT_2026-12-13.md), [`shortcut_reliance/RESULTS_A3_MEMORIZATION_2026-12-14.md`](shortcut_reliance/RESULTS_A3_MEMORIZATION_2026-12-14.md)
+**Directory**: [`shortcut_reliance/`](shortcut_reliance/) · **Results**: [`shortcut_reliance/RESULTS_A_WEIGHT_DECAY_2026-12-05.md`](shortcut_reliance/RESULTS_A_WEIGHT_DECAY_2026-12-05.md), [`shortcut_reliance/RESULTS_A2_DATA_VS_FIT_2026-12-13.md`](shortcut_reliance/RESULTS_A2_DATA_VS_FIT_2026-12-13.md), [`shortcut_reliance/RESULTS_A3_MEMORIZATION_2026-12-14.md`](shortcut_reliance/RESULTS_A3_MEMORIZATION_2026-12-14.md), [`shortcut_reliance/RESULTS_A4_COLORED_MNIST_2026-12-16.md`](shortcut_reliance/RESULTS_A4_COLORED_MNIST_2026-12-16.md)
 
 A network can learn a simple shortcut feature instead of the true cause of the label, then fail
 when the shortcut stops agreeing with the label. A synthetic task with a known shortcut and a
@@ -173,8 +173,11 @@ and weight decay moved it by less than 3 points at every level. Gates 7 and 8 ar
 gates 6 to 8 are open for A2. Experiment A3 tested directly why the network fails at 99%
 agreement: it memorizes the rare examples where the shortcut is wrong, through input columns
 that carry no information. Without those columns, or with 1,000 instead of 200 such examples,
-the network learns the true feature. Experiment A4, pre-registered 2026-12-14, asks the A2
-question on Colored MNIST images, the second dataset that A2 requires before any public claim.
+the network learns the true feature. Experiment A4 asked the A2 question on Colored MNIST
+images, the second dataset that A2 requires before any public claim. The decision is again DATA:
+A2 replicates. On images the network resists the shortcut longer (0.81 on the coin-flip test at
+99% agreement, against 0.52 in A2), because the rare counter-examples teach part of the digit
+shape instead of being only memorized.
 The folder README explains the reasons for each experiment.
 
 ---

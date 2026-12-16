@@ -4,8 +4,8 @@
 [`RESEARCH_STANDARD.md`](../RESEARCH_STANDARD.md). Experiment A is complete and its claim is
 FALSIFIED. Experiment A2 is complete: the decision is DATA (GRADED), with gates 6 to 8 open.
 Experiment A3 is complete: the decision is MEMORIZATION THROUGH NOISE (COUNT), with gates 7
-and 8 open. Experiment A4 (the A2 question on Colored MNIST) is pre-registered; its scored run
-has not started.
+and 8 open. Experiment A4 (the A2 question on Colored MNIST) is complete: the decision is DATA (GRADED), so
+A2 replicates on images, with gates 7 and 8 open.
 
 ## The question
 
@@ -162,10 +162,23 @@ Full numbers and the plain-language account:
 - **Compute:** Modal T4 GPUs. Kolmogorov wrote the Modal wrapper (`a4_modal.py`); Yes Man
   operates the Modal account under ledger entry INFRA-0013. The 64-run pilot took 23 to 30 s per
   run and met the admission rule in every cell.
-- **Status:** pre-registered 2026-12-14 (gate 1) before the scored run. Author Claude Code;
-  runner and independent checker Kolmogorov.
+- **Status:** pre-registered 2026-12-14 (gate 1, commit `644f368`) before the scored run.
+  Author Claude Code; runner and independent checker Kolmogorov. Scored run 2026-12-15 at run
+  commit `a42f427`.
+- **Result: DATA, GRADED — A2 replicates.** Shifted accuracy falls from 0.959 at 90% agreement
+  to 0.502 at 100% (agreement effect 45.7 points). Weight decay moves it by less than 3 points at
+  every level; the largest range, 2.97 points at 99%, is just under the mark and is an audit
+  item. The fall comes later than in A2: at 99% agreement the network scores 0.809, against
+  0.516 in A2.
+- **What A3 predicted:** memorization of the counter-examples at 99%. That prediction failed.
+  The network fits them, but 62% stay right after each image is swapped for another
+  handwriting of the same digit. On images, the counter-examples teach part of the shape.
+- **Gates:** 1 to 6 pass. The clean copy matched every value exactly. Open: gate 7 (Mike's
+  read) and gate 8 (Kolmogorov).
 
 Pre-registration: [`PREREG_A4_COLORED_MNIST_2026-12-14.md`](PREREG_A4_COLORED_MNIST_2026-12-14.md).
+Full numbers and the plain-language account:
+[`RESULTS_A4_COLORED_MNIST_2026-12-16.md`](RESULTS_A4_COLORED_MNIST_2026-12-16.md).
 
 ## Files
 
@@ -186,9 +199,12 @@ Pre-registration: [`PREREG_A4_COLORED_MNIST_2026-12-14.md`](PREREG_A4_COLORED_MN
 | [`RESULTS_A3_MEMORIZATION_2026-12-14.md`](RESULTS_A3_MEMORIZATION_2026-12-14.md) | A3 result, plain-language account, claim card and gate notes |
 | [`PREREG_A4_COLORED_MNIST_2026-12-14.md`](PREREG_A4_COLORED_MNIST_2026-12-14.md) | Locked pre-registration for A4, with the pilot record |
 | [`a4_colored_mnist.py`](a4_colored_mnist.py) | Science code and scorer for A4: `--prepare` (MNIST hash check and cache), `--pilot`, `--scored` |
-| [`a4_modal.py`](a4_modal.py) | Modal wrapper for A4 by Kolmogorov (pilot only at the lock) |
+| [`a4_modal.py`](a4_modal.py) | Modal wrapper for A4 by Kolmogorov: pilot, `::scored` and `::clean_copy` entry points (run commit `a42f427`) |
 | [`test_a4_modal.py`](test_a4_modal.py) | Unit tests for the Modal wrapper (no Modal or GPU needed) |
 | [`A4_MODAL_RUNBOOK.md`](A4_MODAL_RUNBOOK.md) | Kolmogorov's runbook and review notes for the A4 Modal runs |
+| [`results/A4_colored_mnist_scored.json`](results/A4_colored_mnist_scored.json) | Raw output of the A4 scored run (560 CNN runs, 40 baseline runs) |
+| [`results/A4_colored_mnist_clean_copy.json`](results/A4_colored_mnist_clean_copy.json) | Raw output of the A4 clean copy (gate 5) |
+| [`RESULTS_A4_COLORED_MNIST_2026-12-16.md`](RESULTS_A4_COLORED_MNIST_2026-12-16.md) | A4 result, plain-language account, claim card and gate notes |
 
 ## Reproduce Experiment A
 
@@ -224,3 +240,15 @@ Run from the repository root, in the same virtual environment:
 
 The scored run takes about ten minutes on a 12-core laptop CPU. The clean-copy reproduction of
 commit `50bb250` matched the committed JSON exactly over all 280 runs.
+
+## Reproduce Experiment A4
+
+A4 runs on Modal T4 GPUs through Yes Man (ledger entry INFRA-0015). From a clean clone at the
+run commit:
+
+```bash
+modal run shortcut_reliance/a4_modal.py::scored --expected-sha a42f427574ee4251d945752cc161bd6d039b8ed6
+```
+
+The scored run takes about 82 minutes at 5 GPUs. The clean-copy run (`::clean_copy`) from a
+fresh clone of `a42f427` matched the committed JSON exactly over all 560 runs.
