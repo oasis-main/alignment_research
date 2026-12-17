@@ -259,6 +259,8 @@ pilot before it is locked.
 | [`PREREG_DRAFT_A5_AGREEMENT_CURVE_2026-12-17.md`](PREREG_DRAFT_A5_AGREEMENT_CURVE_2026-12-17.md) | A5 pre-registration draft (not locked): ten agreement levels |
 | [`PREREG_DRAFT_A6_NOISE_CHANNELS_2026-12-17.md`](PREREG_DRAFT_A6_NOISE_CHANNELS_2026-12-17.md) | A6 pre-registration draft (not locked): noise channels on images |
 | [`PREREG_DRAFT_A7_DECAY_AT_99_2026-12-17.md`](PREREG_DRAFT_A7_DECAY_AT_99_2026-12-17.md) | A7 pre-registration draft (not locked): weight decay at 99% agreement, 40 seeds |
+| [`a7_decay_at_99.py`](a7_decay_at_99.py) | A7 run list and scorer (draft); runs A4's `run_one` unchanged |
+| [`test_a7_decay_at_99.py`](test_a7_decay_at_99.py) | Unit tests for the A7 scorer (no MNIST, GPU or Modal needed) |
 
 ## Reproduce Experiment A
 
