@@ -4,6 +4,22 @@ Step 2 of "When a claim fails" in [RESEARCH_STANDARD.md](RESEARCH_STANDARD.md): 
 why, and where the withdrawn material is archived. Newest first. "Shown false" means a check found
 the claim does not hold; none of these entries is a fabrication.
 
+## 2026-12-05 — Weight decay increases shortcut reliance (Experiment A, AR-011)
+
+- **Claim:** when a simple spurious feature and a complex true feature both fit the training data,
+  raising weight decay increases reliance on the spurious one. Never published; pre-registered
+  claim only.
+- **What failed:** the pre-registered falsifier. Spearman ρ between decay rank and shifted
+  accuracy was +0.438 (seed-bootstrap 95% CI [+0.217, +0.639]); the pass mark was ≤ −0.6 with the
+  CI below 0. Shifted accuracy rose from 0.947 (decay 0) to 0.969 (decay 0.1), then fell to 0.954
+  (decay 1). The negative control also failed its rule by a small margin (0.16 points at decay 1).
+- **Found by:** the pre-registered run, Claude Code, 2026-12-05. Reproduced bit-identically from a
+  clean checkout. Independent check (Kolmogorov) not yet done.
+- **Evidence:** [`shortcut_reliance/RESULTS_A_WEIGHT_DECAY_2026-12-05.md`](shortcut_reliance/RESULTS_A_WEIGHT_DECAY_2026-12-05.md).
+- **Corrected:** nothing to correct; the claim was not published.
+- **Open:** the design tests residual reliance (shortcut agreement 0.95). Exclusive reliance
+  (agreement 1.0, as in Shah et al. 2020) needs a new pre-registration.
+
 ## 2026-10-23 — Olog / sheaf-cohomology knowledge-graph claims (Ontological Embeddings)
 
 - **Claims:** (1) H¹ rises 5 → 58 (+53) when 76 conflicts are injected; (2) consistency 0.633
