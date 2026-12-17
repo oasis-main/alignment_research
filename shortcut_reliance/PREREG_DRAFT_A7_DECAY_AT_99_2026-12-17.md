@@ -15,8 +15,9 @@
 - [ ] Mike confirms the design choices in "Design choices".
 - [x] Seeds fixed and listed: scored 700-739 (40 seeds). No pilot is needed: A7 runs A4's
       unchanged `run_one` on settings that A4 already ran.
-- [ ] Scorer written (`shortcut_reliance/a7_decay_at_99.py`), tested on synthetic rows, and its
-      SHA-256 recorded here.
+- [x] Scorer written (`shortcut_reliance/a7_decay_at_99.py`, draft SHA-256
+      `af4a0745…a647`, 2026-12-17) and tested: 18 unit tests on synthetic rows
+      (`test_a7_decay_at_99.py`). The final SHA-256 is recorded here at the lock.
 - [ ] Modal wrapper written (`shortcut_reliance/a7_modal.py`), with unit tests.
 - [ ] Decision rule copied into the claim card section of the result file. (Done at result time.)
 - [ ] This file renamed to `PREREG_A7_DECAY_AT_99_<date>.md` and committed, with the code,
@@ -85,6 +86,18 @@ about ±0.8 points wide, so A7 can tell an effect of 3 points from an effect of 
 **Prediction (reported only).** Claude Code: SMALL DECAY EFFECT or DECAY MATTERS AT 0.99, with
 Δ99 between 1.5 and 4.5 points and positive (A4's paired interval was [1.7, 4.4]).
 
+**T1 on the A4 rows (known before the lock).** The scorer's paired statistic, applied to A4's
+published rows (seeds 300-309, p = 0.99), gives Δ99 = 2.97 points, interval [1.5, 4.4], and the
+outcome SMALL DECAY EFFECT. Nine of ten seeds are positive (sign-flip p = 0.009). The same
+paired difference in `conflict_acc` is 5.7 points, interval [2.8, 8.3]. The conflict effect is
+about twice the shifted effect because half of each shifted test set has the wrong colour. A7 is
+therefore not blind to the direction or the size. The 40 new seeds are its only new information,
+and A7 does not pool them with A4's seeds.
+
+**Why T1 uses shifted accuracy, not conflict accuracy.** A2 and A4 set their 3-point marks on
+shifted accuracy. A7 keeps that metric, so that its outcome speaks to the same claim. On the
+conflict scale, the 3-point mark is about 6 points.
+
 ### Gates
 
 | Gate | Check | Pass rule |
@@ -133,5 +146,11 @@ new A5 levels between 0.99 and 1.0, where the counter-examples are fewer still.
 - Code path: `shortcut_reliance/a4_colored_mnist.py` `run_one` (unchanged, SHA-256
   `74a927d9…6471`) and `shortcut_reliance/a7_decay_at_99.py` (spec builder and scorer)
 - Output: `shortcut_reliance/results/A7_decay_at_99_scored.json`
-- Seeds: scored 700-739; bootstrap seed 12345; sign-flip seed 54321
+- Interface for the Modal wrapper: `build_specs(cache, device)` (the 360 run specs),
+  `baseline_pairs()` (the 80 `(agree, seed)` pairs for `a4.baselines`), and
+  `summarise(rows, base)` (the decision). `summarise` stops if any expected row is missing,
+  extra or duplicated. `check_science_hash()` stops if `a4_colored_mnist.py` is not the locked
+  A4 file.
+- Seeds: scored 700-739; bootstrap seed 12345 (one shared resampling of the seed list for
+  every paired statistic); sign-flip seed 54321
 - Environment pin: `requirements_A.lock`
