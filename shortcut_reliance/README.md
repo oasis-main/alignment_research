@@ -173,12 +173,63 @@ Full numbers and the plain-language account:
 - **What A3 predicted:** memorization of the counter-examples at 99%. That prediction failed.
   The network fits them, but 62% stay right after each image is swapped for another
   handwriting of the same digit. On images, the counter-examples teach part of the shape.
-- **Gates:** 1 to 6 pass. The clean copy matched every value exactly. Open: gate 7 (Mike's
-  read) and gate 8 (Kolmogorov).
+- **Gates:** 1 to 7 pass. The clean copy matched every value exactly. Mike read the
+  plain-language account on 2026-12-17 (gate 7). Open: gate 8 (Kolmogorov).
 
 Pre-registration: [`PREREG_A4_COLORED_MNIST_2026-12-14.md`](PREREG_A4_COLORED_MNIST_2026-12-14.md).
 Full numbers and the plain-language account:
 [`RESULTS_A4_COLORED_MNIST_2026-12-16.md`](RESULTS_A4_COLORED_MNIST_2026-12-16.md).
+
+## What we learned from A4
+
+**About shortcuts.**
+
+1. **The A2 claim holds on images.** The agreement rate of the shortcut in training controls
+   shortcut use. Weight decay moves it by less than 3 points. This is now true on two datasets
+   with two network types.
+2. **The fall comes later on images.** On A2's task the large fall was between 95% and 99%
+   agreement. On MNIST, 12.6 points fall between 95% and 99%, and 30.6 points between 99% and
+   100%. Two hundred counter-examples teach a CNN a good part of the digit shape.
+3. **A3's mechanism is the extreme case.** On A2's task the network memorized its
+   counter-examples through random columns and learned nothing from them. On images it fits them
+   and also learns shape from them: 62% stay right after the handwriting is swapped. When the
+   counter-examples carry the true clue and offer no spare dimensions, the network learns from
+   them in part.
+4. **A network can know the true clue and still not use it.** With the colour removed, the 99%
+   networks score 0.89-0.95. With the colour present, they score 0.79-0.82 on the coin-flip test.
+   This agrees with Kirichenko et al. 2023.
+
+**About method.**
+
+1. **A failed prediction is a result.** A3's prediction P1 failed in A4. The pre-registration
+   kept it out of the decision, so the failure changed what A3 means without moving A4's outcome.
+2. **Cells that share a seed are paired.** One seed draws the same images in every cell. A4
+   reported the paired-seed bootstrap beside A2's unpaired statistics. The A5-A7 drafts use the
+   paired bootstrap as the primary interval.
+3. **A value just under a mark stays under the mark.** The decay range at 99% was 2.97 points
+   against a 3-point mark. The result file reports "no" and does not round. The question goes to
+   a new pre-registration (A7) with enough seeds to answer it.
+4. **Partial results must not reach a person before the run ends.** The first scored attempt
+   stopped at 206 of 560 runs when the operator's client disconnected, and rough means from the
+   partial rows reached a chat. No choice used them, but the A5-A7 drafts forbid any test metric
+   from partial rows, and an aborted run is re-run in full from the same commit.
+5. **Deterministic GPU settings can give bit-identical runs.** With cuDNN deterministic mode,
+   deterministic algorithms and a fixed cuBLAS workspace, the clean copy on a separate Modal app
+   matched all 560 runs exactly. The 0.5-point GPU tolerance stays in the drafts as a limit, not
+   an expectation.
+6. **Size the run to the account limits.** The first attempt reached the workspace limit of
+   10 GPUs. Runs now use 5 GPUs and must fit inside the 2-hour limit of the approval.
+
+## Next experiments (pre-registration drafts, not locked)
+
+Each draft needs Mike's confirmation of the design choices and pass marks, the science code and a
+pilot before it is locked.
+
+| Draft | Question | Why |
+|---|---|---|
+| [`A5`](PREREG_DRAFT_A5_AGREEMENT_CURVE_2026-12-17.md) (AR-023) | What is the shape of the agreement curve? Ten levels: 90, 95, 96, 97, 98, 99, 99.5, 99.8, 99.9 and 100% | A4 measured four points. Mike's read: the 95-99% part has a real slope. The 99-100% part shows how few counter-examples still teach shape |
+| [`A6`](PREREG_DRAFT_A6_NOISE_CHANNELS_2026-12-17.md) (AR-024) | Do added noise channels make the network memorize counter-examples on images? | A3 and A4 disagree. The difference may be the spare dimensions that A3's task had and images do not |
+| [`A7`](PREREG_DRAFT_A7_DECAY_AT_99_2026-12-17.md) (AR-025) | Does weight decay move shortcut use by 3 points or more at 99% agreement? | A4's range was 2.97 points, just under the mark. 40 seeds and a paired test decide it |
 
 ## Files
 
@@ -205,6 +256,9 @@ Full numbers and the plain-language account:
 | [`results/A4_colored_mnist_scored.json`](results/A4_colored_mnist_scored.json) | Raw output of the A4 scored run (560 CNN runs, 40 baseline runs) |
 | [`results/A4_colored_mnist_clean_copy.json`](results/A4_colored_mnist_clean_copy.json) | Raw output of the A4 clean copy (gate 5) |
 | [`RESULTS_A4_COLORED_MNIST_2026-12-16.md`](RESULTS_A4_COLORED_MNIST_2026-12-16.md) | A4 result, plain-language account, claim card and gate notes |
+| [`PREREG_DRAFT_A5_AGREEMENT_CURVE_2026-12-17.md`](PREREG_DRAFT_A5_AGREEMENT_CURVE_2026-12-17.md) | A5 pre-registration draft (not locked): ten agreement levels |
+| [`PREREG_DRAFT_A6_NOISE_CHANNELS_2026-12-17.md`](PREREG_DRAFT_A6_NOISE_CHANNELS_2026-12-17.md) | A6 pre-registration draft (not locked): noise channels on images |
+| [`PREREG_DRAFT_A7_DECAY_AT_99_2026-12-17.md`](PREREG_DRAFT_A7_DECAY_AT_99_2026-12-17.md) | A7 pre-registration draft (not locked): weight decay at 99% agreement, 40 seeds |
 
 ## Reproduce Experiment A
 

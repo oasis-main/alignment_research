@@ -200,7 +200,8 @@ Result: DATA, GRADED (E = 45.7 points, CI [45.5, 45.8]; G = 15.0 points, CI [14.
     decision label and the paired-seed results (bit-identical; wall time excluded:
     4,915 s and 5,389 s)
 6 Anomalies and audits ...... [x] no pre-registered trigger; four audit items below
-7 Plain-language read ....... [ ] not done (Mike)
+7 Plain-language read ....... [x] Mike, 2026-12-17: the plain-language account matches his
+    reading of the result
 8 Independent check ......... [ ] Kolmogorov (GPT-6 Astra), not done
 What would falsify it: a decay range >= 3 points above its noise floor at any p <= 0.99
   (FIT MATTERS), or an agreement effect under 10 points.
@@ -319,8 +320,14 @@ copy. The billed amount for these two runs is not yet attached. GPU time per run
 
 ## Possible follow-up (each needs a new pre-registration)
 
-- **Fill the gap between 99% and 100%:** agreement 0.995, 0.998 and 0.999 (about 100, 40 and 20
-  counter-examples), to find where shape learning stops on images.
+Pre-registration drafts for the first three items: A5
+([`PREREG_DRAFT_A5_AGREEMENT_CURVE_2026-12-17.md`](PREREG_DRAFT_A5_AGREEMENT_CURVE_2026-12-17.md)),
+A6 ([`PREREG_DRAFT_A6_NOISE_CHANNELS_2026-12-17.md`](PREREG_DRAFT_A6_NOISE_CHANNELS_2026-12-17.md))
+and A7 ([`PREREG_DRAFT_A7_DECAY_AT_99_2026-12-17.md`](PREREG_DRAFT_A7_DECAY_AT_99_2026-12-17.md)).
+
+- **Fill the gaps between 95% and 100%:** agreement 0.96, 0.97 and 0.98 (800, 600 and 400
+  counter-examples), where A4 already shows a 12.6-point slope, and 0.995, 0.998 and 0.999
+  (about 100, 40 and 20 counter-examples), to find where shape learning stops on images.
 - **A3's question on images:** add pure-noise channels to the MNIST input, at 0.99 agreement. A3
   predicts that the shape-swap value falls toward 0 as the noise channels grow.
 - **The decay effect at p = 0.99:** more seeds at decay 0, 0.1, 0.3 and 1 only, with the paired
