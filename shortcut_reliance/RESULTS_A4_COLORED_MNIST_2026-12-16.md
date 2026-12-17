@@ -2,7 +2,10 @@
 
 Scored run 2026-12-15 on Modal T4 GPUs. Runner: Kolmogorov (GPT-6 Astra), who wrote the Modal
 wrapper. Operator of the Modal account: Yes Man. Design, science code and this file: Claude Code
-(Opus 5.5). Status: **EXPLORATORY**.
+(Opus 5.5). Status: **all eight gates pass for the A4 claim card (2026-12-17)**, with the
+gate 8 limit stated under "Gate 8". The claim's comparison with A2 rests on A2's own claim card,
+where gates 7 and 8 are still open, so the shortcut-reliance thread stays EXPLORATORY for
+public use until A2 closes them.
 
 - Pre-registration: [`PREREG_A4_COLORED_MNIST_2026-12-14.md`](PREREG_A4_COLORED_MNIST_2026-12-14.md),
   lock commit `644f368`, 2026-12-14 16:56:29 -0500. The lock commit was pushed to GitHub inside
@@ -53,8 +56,9 @@ that learned colour scores near 50%.
 - At 100% agreement, the network used colour and nothing else. It scored 50.2% at every decay
   value, the same as a rule that reads only the colour, and it got every image wrong where the
   colour was wrong.
-- Weight decay moved the result by less than 3 points at every agreement level. The largest
-  effect was at 99%: 2.97 points, just under the 3-point mark (see the audit below).
+- Weight decay moved the result by less than 3 points at 90%, 95% and 100%. At 99% there is a
+  consistent decay effect of about 3 points (2.97), under the pre-registered 3-point mark: more
+  decay gave more shortcut use in 9 of 10 seeds (see audit item 1 and gate 8).
 - The clean copy, a second full run from a fresh copy of the code, gave the same number for
   every one of the 560 runs.
 
@@ -68,7 +72,9 @@ Images do not give the network free random dimensions: the details of handwritin
 the digit's shape, so fitting an odd example also teaches some shape.
 
 **What it means.** A2's main claim survives a change of data and network: the agreement rate of
-the shortcut in training controls shortcut use, and weight decay does not. The details change.
+the shortcut in training controls shortcut use, and weight decay does not reach the
+pre-registered mark at any level. At 99% agreement, decay has a consistent effect of about
+3 points, just under that mark; Experiment A7 tests it with 40 seeds. The details change.
 On images, the network resists the shortcut longer: the large fall comes between 99% and 100%,
 not between 95% and 99%. The A3 mechanism (pure memorization through spare dimensions) is the
 extreme case, not the general rule. When the counter-examples carry the true clue, the network
@@ -131,8 +137,9 @@ Cell means; range over the eight decay values.
 
 1. **The agreement rate controls shortcut use on images, as in A2.** Shifted accuracy falls at
    every step: 0.959, 0.935, 0.809, 0.502. The fall is 45.7 points in total.
-2. **Weight decay does not control it.** No level reaches the 3-point mark. At p = 0.90 and 0.95
-   the decay range is 0.5 and 1.3 points.
+2. **Weight decay does not reach the pre-registered mark.** No level reaches the 3-point mark.
+   At p = 0.90 and 0.95 the decay range is 0.5 and 1.3 points. At p = 0.99 there is a
+   consistent decay effect of about 3 points (2.97), under the pre-registered 3-point mark.
 3. **The fall comes later than in A2.** In A2 the large step was between p = 0.95 and 0.99 (44.7
    points). On MNIST, 12.6 points fall between 0.95 and 0.99, and 30.6 points between 0.99 and
    1.0. So G is 15.0 points here, against 47.7 in A2. Both are GRADED under the pre-registered
@@ -158,7 +165,9 @@ Cell means; range over the eight decay values.
 ```
 Claim (one sentence, plain words): On Colored MNIST, as on A2's synthetic task, how often the
   shortcut agrees with the label in training controls whether a small network uses the
-  shortcut; weight decay moves shortcut use by less than 3 points at every agreement level.
+  shortcut. Weight decay stays under the pre-registered 3-point mark at every agreement
+  level; at p = 0.99 there is a consistent decay effect of about 3 points, under the
+  pre-registered 3-point mark.
 Pre-registration: shortcut_reliance/PREREG_A4_COLORED_MNIST_2026-12-14.md, lock commit
   644f368, 2026-12-14 16:56:29 -0500; run commit a42f427 (wrapper files only, per the
   pre-registered run-commit rule)
@@ -179,7 +188,9 @@ Decision rule (copied from the pre-registration; the same as A2):
   Bootstrap: 10,000 seed resamples per cell, percentile method, seed 12345. Permutation
   seed 54321.
 Result: DATA, GRADED (E = 45.7 points, CI [45.5, 45.8]; G = 15.0 points, CI [14.6, 15.4];
-  largest decay range 2.97 points at p = 0.99). A2 replicates.
+  largest decay range 2.97 points at p = 0.99). A2 replicates. At p = 0.99 there is a
+  consistent decay effect of about 3 points, under the pre-registered 3-point mark
+  (exploratory within-seed permutation p = 0.0005; tested in A7).
 
 1 Pre-registered ............ [x] PREREG_A4_COLORED_MNIST_2026-12-14.md @ 644f368
 2 Score dependence written .. [x] this file, "Memorization measurements" and "What the
@@ -202,7 +213,12 @@ Result: DATA, GRADED (E = 45.7 points, CI [45.5, 45.8]; G = 15.0 points, CI [14.
 6 Anomalies and audits ...... [x] no pre-registered trigger; four audit items below
 7 Plain-language read ....... [x] Mike, 2026-12-17: the plain-language account matches his
     reading of the result
-8 Independent check ......... [ ] Kolmogorov (GPT-6 Astra), not done
+8 Independent check ......... [x] Kolmogorov, 2026-12-17, accepted by Mike 2026-12-17:
+    checks/A4_INDEPENDENT_CHECK_2026-12-17.md and checks/A4_independent_check.py
+    (standard library only; does not import the author's scorer). Recomputed every
+    statistic and the decision: DATA, GRADED, A2 replicates. Limit: Kolmogorov ran on
+    Opus 5.5 for this check, the author's model family, not GPT-6 Astra as the
+    pre-registration planned. Different agent and different code, same model family
 What would falsify it: a decay range >= 3 points above its noise floor at any p <= 0.99
   (FIT MATTERS), or an agreement effect under 10 points.
 Where it is published (every location): nowhere (repository only).
@@ -289,6 +305,36 @@ seed pairing is respected.
   `a42f427`), because the first attempt reached the workspace limit of 10 GPUs.
 - Kolmogorov and Yes Man chose a full fresh rerun instead of a resume, so that the result file
   comes from one commit.
+
+## Gate 8: independent check
+
+Kolmogorov recomputed A4 from the two result JSON files on 2026-12-17, with a separate script
+that uses the Python standard library only and does not import the author's code:
+[`checks/A4_independent_check.py`](checks/A4_independent_check.py), report
+[`checks/A4_INDEPENDENT_CHECK_2026-12-17.md`](checks/A4_INDEPENDENT_CHECK_2026-12-17.md). Mike
+accepted the check on 2026-12-17.
+
+- **Agreement.** Every primary statistic, the admission result, the controls, the baselines and
+  the memorization numbers match. The bootstrap intervals and noise floors, from a different
+  random-number generator, agree within 0.02 points. The decision rule is applied correctly:
+  DATA, GRADED, and A2 replicates. The scored run and the clean copy are bit-identical.
+- **Limit.** The pre-registration named the checker as GPT-6 Astra, a different model family
+  from the author. For this check Kolmogorov ran on Opus 5.5, the author's model family. The
+  check is by a different agent with different code, but not by a different model family.
+- **Finding 1: the decay effect at p = 0.99 is probably real, but small.** A permutation that
+  shuffles the decay labels within each seed (exploratory, not pre-registered) gives a 95% noise
+  floor of 2.11 points; the observed 2.97 points has p = 0.0005. In the paired bootstrap, the
+  chance that the range is 3 points or more is 0.52. So at p = 0.99, "decay does not matter"
+  rests only on the 3-point size mark. The claim card now says: a consistent decay effect of
+  about 3 points at p = 0.99, under the pre-registered 3-point mark.
+- **Finding 2: the simplest baseline also passes S1.** Logistic regression gives E = 23.8
+  points. The agreement effect is a property of the data that a linear model also shows. That
+  fits the claim (data, not fit), but S1 alone says nothing about the CNN's own preferences.
+- **Finding 3: E is large partly by design.** Training at p = 1.0 cannot reward shape. The new
+  information in A4 is in G (15.0 points) and in the p = 0.99 cell.
+
+Claude Code re-ran the check script on 2026-12-17 (0.9 s on a laptop CPU) and confirmed the
+permutation result and E = 23.8 points with separate code.
 
 ## Run history and cost
 

@@ -177,7 +177,9 @@ the network learns the true feature. Experiment A4 asked the A2 question on Colo
 images, the second dataset that A2 requires before any public claim. The decision is again DATA:
 A2 replicates. On images the network resists the shortcut longer (0.81 on the coin-flip test at
 99% agreement, against 0.52 in A2), because the rare counter-examples teach part of the digit
-shape instead of being only memorized. Gate 7 passed for A4 on 2026-12-17; gate 8 is open.
+shape instead of being only memorized. All eight gates passed for the A4 claim card on
+2026-12-17. The independent check found a consistent decay effect of about 3 points at 99%
+agreement, under the pre-registered 3-point mark.
 Three follow-up pre-registrations are in draft: A5 maps the agreement curve at ten levels
 between 90% and 100%, A6 adds noise channels to the images to test A3's mechanism, and A7 tests
 the weight-decay effect at 99% agreement with 40 seeds.

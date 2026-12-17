@@ -1,11 +1,13 @@
 # Shortcut reliance
 
-**Status: EXPLORATORY.** No claim in this folder passes all eight gates of
-[`RESEARCH_STANDARD.md`](../RESEARCH_STANDARD.md). Experiment A is complete and its claim is
-FALSIFIED. Experiment A2 is complete: the decision is DATA (GRADED), with gates 6 to 8 open.
-Experiment A3 is complete: the decision is MEMORIZATION THROUGH NOISE (COUNT), with gates 7
-and 8 open. Experiment A4 (the A2 question on Colored MNIST) is complete: the decision is DATA (GRADED), so
-A2 replicates on images, with gates 7 and 8 open.
+**Status: EXPLORATORY.** Experiment A is complete and its claim is FALSIFIED. Experiment A2 is
+complete: the decision is DATA (GRADED), with gates 6 to 8 open. Experiment A3 is complete: the
+decision is MEMORIZATION THROUGH NOISE (COUNT), with gates 7 and 8 open. Experiment A4 (the A2
+question on Colored MNIST) is complete: the decision is DATA (GRADED), so A2 replicates on
+images. The A4 claim card passes all eight gates of
+[`RESEARCH_STANDARD.md`](../RESEARCH_STANDARD.md) (2026-12-17; the gate 8 check was not by a
+different model family). The thread stays EXPLORATORY until A2's own gates close, because the A4
+claim compares with A2.
 
 ## The question
 
@@ -166,15 +168,17 @@ Full numbers and the plain-language account:
   Author Claude Code; runner and independent checker Kolmogorov. Scored run 2026-12-15 at run
   commit `a42f427`.
 - **Result: DATA, GRADED — A2 replicates.** Shifted accuracy falls from 0.959 at 90% agreement
-  to 0.502 at 100% (agreement effect 45.7 points). Weight decay moves it by less than 3 points at
-  every level; the largest range, 2.97 points at 99%, is just under the mark and is an audit
-  item. The fall comes later than in A2: at 99% agreement the network scores 0.809, against
-  0.516 in A2.
+  to 0.502 at 100% (agreement effect 45.7 points). Weight decay stays under the pre-registered
+  3-point mark at every level. At 99% there is a consistent decay effect of about 3 points
+  (2.97), under the pre-registered 3-point mark; A7 tests it. The fall comes later than in A2:
+  at 99% agreement the network scores 0.809, against 0.516 in A2.
 - **What A3 predicted:** memorization of the counter-examples at 99%. That prediction failed.
   The network fits them, but 62% stay right after each image is swapped for another
   handwriting of the same digit. On images, the counter-examples teach part of the shape.
-- **Gates:** 1 to 7 pass. The clean copy matched every value exactly. Mike read the
-  plain-language account on 2026-12-17 (gate 7). Open: gate 8 (Kolmogorov).
+- **Gates:** all eight pass. The clean copy matched every value exactly. Mike read the
+  plain-language account on 2026-12-17 (gate 7). Kolmogorov recomputed every statistic with
+  separate code on 2026-12-17, and Mike accepted the check (gate 8). Limit: Kolmogorov ran on
+  Opus 5.5 for the check, the author's model family, not GPT-6 Astra as planned.
 
 Pre-registration: [`PREREG_A4_COLORED_MNIST_2026-12-14.md`](PREREG_A4_COLORED_MNIST_2026-12-14.md).
 Full numbers and the plain-language account:
@@ -185,8 +189,9 @@ Full numbers and the plain-language account:
 **About shortcuts.**
 
 1. **The A2 claim holds on images.** The agreement rate of the shortcut in training controls
-   shortcut use. Weight decay moves it by less than 3 points. This is now true on two datasets
-   with two network types.
+   shortcut use. Weight decay stays under the pre-registered 3-point mark. This is now true on
+   two datasets with two network types. At 99% agreement on images, decay has a consistent
+   effect of about 3 points, under the pre-registered 3-point mark.
 2. **The fall comes later on images.** On A2's task the large fall was between 95% and 99%
    agreement. On MNIST, 12.6 points fall between 95% and 99%, and 30.6 points between 99% and
    100%. Two hundred counter-examples teach a CNN a good part of the digit shape.
@@ -261,6 +266,8 @@ pilot before it is locked.
 | [`PREREG_DRAFT_A7_DECAY_AT_99_2026-12-17.md`](PREREG_DRAFT_A7_DECAY_AT_99_2026-12-17.md) | A7 pre-registration draft (not locked): weight decay at 99% agreement, 40 seeds |
 | [`a7_decay_at_99.py`](a7_decay_at_99.py) | A7 run list and scorer (draft); runs A4's `run_one` unchanged |
 | [`test_a7_decay_at_99.py`](test_a7_decay_at_99.py) | Unit tests for the A7 scorer (no MNIST, GPU or Modal needed) |
+| [`checks/A4_INDEPENDENT_CHECK_2026-12-17.md`](checks/A4_INDEPENDENT_CHECK_2026-12-17.md) | Kolmogorov's gate 8 check of A4 |
+| [`checks/A4_independent_check.py`](checks/A4_independent_check.py) | The gate 8 recomputation script (standard library only; reads the two A4 result files) |
 
 ## Reproduce Experiment A
 
